@@ -19,7 +19,6 @@ export default {
 export class ReidiMorseRoom extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    // Recuperar conexiones tras hibernación
     this.sessions = new Map();
   }
 
@@ -32,10 +31,8 @@ export class ReidiMorseRoom extends DurableObject {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
 
-    // Hibernation API: acepta la conexión y permite que DO duerma
     this.ctx.acceptWebSocket(server);
 
-    // Adjuntar un ID de sesión para recuperar estado tras hibernación
     const sessionId = crypto.randomUUID();
     server.serializeAttachment({ sessionId });
     this.sessions.set(server, { sessionId });
@@ -43,7 +40,6 @@ export class ReidiMorseRoom extends DurableObject {
     return new Response(null, { status: 101, webSocket: client });
   }
 
-  // Se llama cuando un cliente envía un mensaje
   async webSocketMessage(ws, message) {
     let data;
     try {
@@ -52,13 +48,18 @@ export class ReidiMorseRoom extends DurableObject {
       return;
     }
 
-    // data = { type: "send", from, to, morse, latin }
-    if (data.type === "send") {
-      // Reenviar a TODOS los clientes conectados cuyo código coincida con "to"
-      for (const [conn, meta] of this.sessions.entries()) {
-        if (conn.readyState !== WebSocket.OPEN) continue;
+    if (data.type === "register") {
+      const attachment = ws.deserializeAttachment();
+      if (attachment) {
+        attachment.code = data.code;
+        ws.serializeAttachment(attachment);
+      }
+      return;
+    }
 
-        // El cliente debe haberse registrado con su código primero
+    if (data.type === "send") {
+      for (const [conn] of this.sessions.entries()) {
+        if (conn.readyState !== WebSocket.OPEN) continue;
         const attachment = conn.deserializeAttachment();
         if (attachment && attachment.code === data.to) {
           conn.send(JSON.stringify({
@@ -69,15 +70,6 @@ export class ReidiMorseRoom extends DurableObject {
             ts: Date.now()
           }));
         }
-      }
-    }
-
-    // data = { type: "register", code }
-    if (data.type === "register") {
-      const attachment = ws.deserializeAttachment();
-      if (attachment) {
-        attachment.code = data.code;
-        ws.serializeAttachment(attachment);
       }
     }
   }
