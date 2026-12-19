@@ -1,0 +1,23 @@
+{
+  "name": "reidimorse",
+  "main": "src/index.js",
+  "compatibility_date": "2026-04-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "REIDIMORSE_ROOM",
+        "class_name": "ReidiMorseRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ReidiMorseRoom"]
+    }
+  ]
+}
