@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReidiMorse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>ReidiMorse</h1>
+  <p class="subtitle">Traductor de código Morse</p>
+
+  <!-- ===== VISTA ENVIAR ===== -->
+  <section id="viewSend" class="view">
+    <div class="container">
+      <textarea id="sendInput" placeholder="Escribe Morse con la barra espaciadora..."></textarea>
+      <div class="arrows">
+        <button class="arrow-btn" id="sendBtnLeft" title="Cambiar modo">◀</button>
+        <span class="mode-label" id="sendModeLabel">Morse → Latino</span>
+        <button class="arrow-btn" id="sendBtnRight" title="Cambiar modo">▶</button>
+      </div>
+      <textarea id="sendOutput" readonly placeholder="La traducción aparecerá aquí..."></textarea>
+      <button class="copy-btn" id="sendCopyBtn">Copiar morse</button>
+      <p class="hint" id="sendHint"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Enviar mensaje</h2>
+      <p class="field-label">Código del destinatario:</p>
+      <input id="sendTo" class="text-input" maxlength="6" placeholder="XXXXXX" autocomplete="off">
+      <button class="send-btn" id="sendBtn">Enviar</button>
+      <p class="hint" id="sendStatus"></p>
+    </div>
+  </section>
+
+  <!-- ===== VISTA RECIBIR ===== -->
+  <section id="viewReceive" class="view hidden">
+    <div class="container">
+      <textarea id="receiveInput" placeholder="Escribe Morse con la barra espaciadora..."></textarea>
+      <div class="arrows">
+        <button class="arrow-btn" id="receiveBtnLeft" title="Cambiar modo">◀</button>
+        <span class="mode-label" id="receiveModeLabel">Morse → Latino</span>
+        <button class="arrow-btn" id="receiveBtnRight" title="Cambiar modo">▶</button>
+      </div>
+      <textarea id="receiveOutput" readonly placeholder="La traducción aparecerá aquí..."></textarea>
+      <button class="copy-btn" id="receiveCopyBtn">Copiar morse</button>
+      <p class="hint" id="receiveHint"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Recibiendo mensajes con ReidiMorse</h2>
+      <p style="font-size:0.9rem;color:#94a3b8;margin-bottom:4px;">Tu código es:</p>
+      <div class="code-display" id="myCode">------</div>
+      <div class="messages-box" id="messagesBox">
+        <div class="empty-msg">Aún no hay mensajes recibidos.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NAVBAR INFERIOR ===== -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="navSend" title="Enviar">
+      &uarr; <span>Enviar</span>
+    </button>
+    <button class="nav-item" id="navReceive" title="Recibir">
+      &darr; <span>Recibir</span>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
